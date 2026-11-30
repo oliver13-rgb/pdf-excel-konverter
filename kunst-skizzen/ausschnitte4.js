@@ -40,11 +40,12 @@ ${Array.from({length:60},(_,i)=>{const x=i*10+((i*37)%7),h=14+((i*53)%18);return
 <path d="M400 182 L430 182 L436 300 L394 300Z" fill="#ffe7c2" opacity=".35" filter="url(#b2)"/>
 <path d="M0 300 L0 236 Q40 226 70 250 Q110 238 150 300Z" fill="#14231a"/><path d="M600 300 L600 240 Q560 228 520 256 L480 300Z" fill="#14231a"/>
 <rect width="600" height="300" fill="#888" filter="url(#gr)"/></svg>`;
+const wf=fs.existsSync(path.join(OUT,'natur-wasserfall.jpg'))?`<img src="data:image/jpeg;base64,${fs.readFileSync(path.join(OUT,'natur-wasserfall.jpg')).toString('base64')}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%">`:nature;
 const fyp=`<!doctype html><html><head><meta charset="utf-8"><style>*{margin:0;box-sizing:border-box}body{width:600px;height:300px;overflow:hidden;font-family:${font};position:relative;color:#fff}</style></head><body>
-${nature}
+${wf}
 <div style="position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.25),transparent 25%,transparent 70%,rgba(0,0,0,.45))"></div>
 <div style="position:absolute;top:12px;left:0;right:0;display:flex;justify-content:center;gap:24px;font-size:17px;font-weight:600;text-shadow:0 1px 3px rgba(0,0,0,.6)"><span style="opacity:.7">Folge ich</span><span style="border-bottom:2.5px solid #fff;padding-bottom:3px">Für dich</span></div>
-<div style="position:absolute;left:16px;bottom:18px;text-shadow:0 1px 3px rgba(0,0,0,.7);font-size:14px"><b style="font-size:15px">@naturmomente</b> &nbsp;Sonnenaufgang am See 🏔️ <b>#natur #fyp</b></div>
+<div style="position:absolute;left:16px;bottom:18px;text-shadow:0 1px 3px rgba(0,0,0,.7);font-size:14px"><b style="font-size:15px">@naturmomente</b> &nbsp;Sonnenaufgang am Wasserfall 🏔️ <b>#natur #fyp</b></div>
 <div style="position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(255,255,255,.3)"><div style="width:34%;height:100%;background:#fff"></div></div></body></html>`;
 (async()=>{const {chromium}=require('playwright');const br=await chromium.launch();const p=await br.newPage({viewport:{width:600,height:300},deviceScaleFactor:3});
 await p.setContent(sym);await p.screenshot({path:path.join(OUT,'augen-5-symbole.png')});await p.setContent(fyp);await p.screenshot({path:path.join(OUT,'augen-6-natur.png')});await br.close();})();
