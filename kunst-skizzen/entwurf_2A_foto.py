@@ -29,37 +29,39 @@ canvas = Image.fromarray((a * 255).astype(np.uint8))
 
 def P(x, y): return (1500 - (x - X0) * K, (y - Y0) * K)  # Display-Koord. -> Ausgabe
 
-def torn(cx, cy, rx, ry, n=80, j=.09, seed=0):
+def torn(cx, cy, rx, ry, n=110, j=.07, seed=0, e=4.5):
     rnd = random.Random(seed); pts = []; off = 0
     for i in range(n):
-        t = 2 * math.pi * i / n; off = off * .55 + rnd.uniform(-j, j)
-        r = 1 + off + rnd.uniform(-j * .35, j * .35)
-        pts.append((cx + rx * r * math.cos(t), cy + ry * r * math.sin(t)))
+        t = 2 * math.pi * i / n; off = off * .6 + rnd.uniform(-j, j)
+        r = 1 + off + rnd.uniform(-j * .4, j * .4)
+        c, s_ = math.cos(t), math.sin(t)
+        bx = math.copysign(abs(c) ** (2 / e), c); by = math.copysign(abs(s_) ** (2 / e), s_)
+        pts.append((cx + rx * r * bx, cy + ry * r * by))
     return pts
 def shot(name, box, size):
     return Image.open(f'{SHOTS}/{name}.png').convert('RGB').crop(box).resize(size, Image.LANCZOS)
 
 ex1, ey1 = P(480, 1052); ex2, ey2 = P(587, 1054); mx, my = P(517, 1181); ox, oy = P(326, 1046)
 patches = [
-    ((ex1, ey1), (100, 52), 'augen-2-entdecken', (0, 615, 1170, 1135), 1),
-    ((ex2, ey2), (96, 50), 'augen-2-entdecken', (0, 1141, 1170, 1660), 2),
-    ((mx, my), (112, 47), 'mund-1-chat', (430, 1030, 1170, 1310), 3),
-    ((ox, oy), (55, 112), 'ohr-1-sprachnachrichten', (30, 900, 620, 2080), 4),
+    ((ex1, ey1), (104, 52), 'augen-4-kurzvideo', (420, 0, 1800, 690), 1),
+    ((ex2, ey2), (100, 50), 'augen-3-beitrag', (0, 160, 1480, 900), 2),
+    ((mx, my), (112, 47), 'mund-3-aufnahme', (420, 330, 1800, 900), 3),
+    ((ox, oy), (52, 112), 'ohr-3-lautstaerke', (150, 60, 750, 1640), 4),
 ]
 edges = []
 for (cx, cy), (rx, ry), name, box, seed in patches:
     Pp = torn(cx, cy, rx, ry, seed=seed)
-    bw, bh = int(rx * 2.5), int(ry * 2.5)
+    bw, bh = int(rx * 2.06), int(ry * 2.06)
     frag = shot(name, box, (bw, bh))
     # Fragment etwas an das schwache Licht anpassen (gedruckt, nicht leuchtend)
-    fa = np.asarray(frag).astype(np.float32) * .74 + 8
+    fa = np.asarray(frag).astype(np.float32) * .8 + 6
     frag = Image.fromarray(np.clip(fa, 0, 255).astype(np.uint8))
     m = Image.new('L', (W, H), 0); ImageDraw.Draw(m).polygon(Pp, fill=255)
     layer = Image.new('RGB', (W, H)); layer.paste(frag, (int(cx - bw / 2), int(cy - bh / 2)))
     canvas = Image.composite(layer, canvas, m)
     inner = ImageChops.subtract(m, m.filter(ImageFilter.GaussianBlur(7)))
     canvas = Image.composite(Image.new('RGB', (W, H), (20, 20, 26)), canvas, inner.point(lambda v: min(255, v * 1.5)))
-    Pin = torn(cx, cy, rx * .94, ry * .92, j=.06, seed=seed + 20)
+    Pin = torn(cx, cy, rx * .955, ry * .93, j=.05, seed=seed + 20)
     rim = Image.new('L', (W, H), 0); dr = ImageDraw.Draw(rim); dr.polygon(Pp, fill=255); dr.polygon(Pin, fill=0)
     rim = ImageChops.multiply(rim, m)
     canvas = Image.composite(Image.new('RGB', (W, H), (176, 173, 166)), canvas, rim)
@@ -67,7 +69,7 @@ for (cx, cy), (rx, ry), name, box, seed in patches:
 
 # fehlendes Stück an der Wange
 cx, cy = P(420, 1140)
-Pp = torn(cx, cy, 30, 26, n=36, j=.16, seed=9)
+Pp = torn(cx, cy, 30, 26, n=36, j=.16, seed=9, e=2)
 m = Image.new('L', (W, H), 0); ImageDraw.Draw(m).polygon(Pp, fill=255)
 canvas = Image.composite(Image.new('RGB', (W, H), (168, 163, 154)), canvas, m)
 canvas = Image.composite(Image.new('RGB', (W, H), (120, 112, 100)), canvas, ImageChops.subtract(m, m.filter(ImageFilter.GaussianBlur(5))))
