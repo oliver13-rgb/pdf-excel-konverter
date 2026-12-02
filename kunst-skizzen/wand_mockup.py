@@ -34,16 +34,12 @@ for i, (n, w, h, lab) in enumerate(items):
     wall.paste(img, (int(x + mount * CM), int(y + mount * CM)))
     d = ImageDraw.Draw(wall)
     tw = d.textlength(lab, font=bold); d.text((x + mw / 2 - tw / 2, y + mh + 26), lab, fill=(70, 66, 60), font=bold)
-    sz = '10 × 15 cm' if w == 10 else 'A3 (29,7 × 42 cm)'
-    tw = d.textlength(sz, font=small); d.text((x + mw / 2 - tw / 2, y + mh + 62), sz, fill=(120, 114, 106), font=small)
     x += mw + (gaps[i] * CM if i < 3 else 0)
 # Pfeil der Leserichtung
 ay = 1035; d.line([(200, ay), (1370, ay)], fill=(150, 30, 36), width=4); d.polygon([(1370, ay - 12), (1394, ay), (1370, ay + 12)], fill=(150, 30, 36))
 d.text((200, ay + 16), 'je mehr das Handy übernimmt, desto weniger bleibt vom Menschen', fill=(150, 30, 36), font=small)
 # Wandschild
 lx, ly = x + 60, 640
-d.rectangle([lx, ly, lx + 330, ly + 190], fill=(250, 249, 246), outline=(205, 200, 192))
+d.rectangle([lx, ly, lx + 200, ly + 82], fill=(250, 249, 246), outline=(205, 200, 192))
 d.text((lx + 22, ly + 20), 'Ersetzt', fill=(30, 30, 30), font=font(36, True))
-for k, t in enumerate(['Serie in 4 Teilen, 2026', 'Fotografie, Fotocollage,', 'rotes Garn']):
-    d.text((lx + 22, ly + 78 + k * 32), t, fill=(90, 86, 80), font=small)
 wall.save(OUT, quality=92); print('ok')
