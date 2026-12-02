@@ -43,7 +43,7 @@ def shot(name, box, size):
 
 ex1, ey1 = P(480, 1052); ex2, ey2 = P(587, 1054); mx, my = P(517, 1181); ox, oy = P(326, 1046)
 patches = [
-    ((ex1, ey1), (104, 52), 'augen-6-natur', (120, 40, 1680, 820), 1),
+    ((ex1, ey1), (104, 52), 'augen-7-filter', (60, 0, 1740, 900), 1),
     ((ex2, ey2), (100, 50), 'augen-5-symbole', (90, 60, 1710, 870), 2),
     ((mx, my), (112, 47), 'mund-3-aufnahme', (420, 330, 1800, 900), 3),
     ((ox, oy), (52, 112), 'ohr-3-lautstaerke', (150, 60, 750, 1640), 4),
@@ -66,13 +66,6 @@ for (cx, cy), (rx, ry), name, box, seed in patches:
     rim = ImageChops.multiply(rim, m)
     canvas = Image.composite(Image.new('RGB', (W, H), (176, 173, 166)), canvas, rim)
     edges.append(Pp)
-
-# fehlendes Stück an der Wange
-cx, cy = P(420, 1140)
-Pp = torn(cx, cy, 30, 26, n=36, j=.16, seed=9, e=2)
-m = Image.new('L', (W, H), 0); ImageDraw.Draw(m).polygon(Pp, fill=255)
-canvas = Image.composite(Image.new('RGB', (W, H), (168, 163, 154)), canvas, m)
-canvas = Image.composite(Image.new('RGB', (W, H), (120, 112, 100)), canvas, ImageChops.subtract(m, m.filter(ImageFilter.GaussianBlur(5))))
 
 d = ImageDraw.Draw(canvas)
 def rift(pts, w=4):
