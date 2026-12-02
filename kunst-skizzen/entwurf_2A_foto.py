@@ -95,18 +95,6 @@ def stitches(Pp, step=28, L=9):
         acc += seg - t if t else seg
 for Pp in edges: stitches(Pp)
 
-def bez(p0, p1, p2, p3, n=70):
-    return [((1-t)**3*p0[0]+3*(1-t)**2*t*p1[0]+3*(1-t)*t*t*p2[0]+t**3*p3[0], (1-t)**3*p0[1]+3*(1-t)**2*t*p1[1]+3*(1-t)*t*t*p2[1]+t**3*p3[1]) for t in [i/n for i in range(n+1)]]
-# Startpunkte am echten Handy (Kante zur Person)
-st = [P(818, y) for y in (1362, 1385, 1408, 1430, 1452)]
-targets = [(ex2, ey2 + 50), (ex1, ey1 + 52), (mx - 34, my + 46), (mx + 34, my + 46), (ox, oy + 112)]
-for s, e in zip(st, targets):
-    c1 = (s[0] + 220, s[1] - 150); c2 = (e[0] - 120 + (e[0] - s[0]) * .15, e[1] + 260)
-    pts = bez(s, c1, c2, e)
-    d.line([(x + 3, y + 3) for x, y in pts], fill=(0, 0, 0), width=4, joint='curve')
-    d.line(pts, fill=RED, width=3, joint='curve')
-    for p in (s, e): d.ellipse([p[0] - 5, p[1] - 5, p[0] + 5, p[1] + 5], fill=RED)
-
 arr = np.asarray(canvas).astype(np.float32) + np.random.randn(H, W, 1) * 4
 art = Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8))
 M = 110; sheet = Image.new('RGB', (W + 2 * M, H + 2 * M), (243, 239, 231))
