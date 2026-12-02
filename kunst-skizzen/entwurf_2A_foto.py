@@ -4,6 +4,8 @@ import numpy as np
 from PIL import Image, ImageOps, ImageDraw, ImageFilter, ImageChops
 random.seed(7); np.random.seed(7)
 SRC, SHOTS, OUT = sys.argv[1], sys.argv[2], sys.argv[3]
+USE = set(int(x) for x in sys.argv[4].split(',') if x) if len(sys.argv) > 4 else {1, 2, 3, 4}  # 1/2 Augen, 3 Mund, 4 Ohr
+RIFTS = len(sys.argv) > 5 and sys.argv[5] == 'risse'
 W, H = 1500, 2000
 S = 1440 / 923
 im = ImageOps.exif_transpose(Image.open(SRC)).convert('RGB')
@@ -49,7 +51,7 @@ patches = [
     ((ox, oy), (52, 112), 'ohr-3-lautstaerke', (150, 60, 750, 1640), 4),
 ]
 edges = []
-for (cx, cy), (rx, ry), name, box, seed in patches:
+for (cx, cy), (rx, ry), name, box, seed in [p for p in patches if p[4] in USE]:
     Pp = torn(cx, cy, rx, ry, seed=seed)
     bw, bh = int(rx * 2.06), int(ry * 2.06)
     frag = shot(name, box, (bw, bh))
@@ -76,8 +78,8 @@ def rift(pts, w=4):
     out.append(pts[-1])
     d.line([(x + 2, y + 3) for x, y in out], fill=(0, 0, 0), width=w + 2, joint='curve')
     d.line(out, fill=(172, 169, 162), width=w, joint='curve')
-rift([(1500, 470), (1440, 500), (1360, 580), (ox + 25, oy - 85)])
-rift([(0, 560), (160, 540), (330, 600), (ex2 - 100, ey2)])
+if RIFTS: rift([(1500, 470), (1440, 500), (1360, 580), (ox + 25, oy - 85)])
+if RIFTS: rift([(0, 560), (160, 540), (330, 600), (ex2 - 100, ey2)])
 
 RED = (205, 26, 34); RED_D = (110, 8, 14)
 def stitches(Pp, step=28, L=9):
