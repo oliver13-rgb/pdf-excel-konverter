@@ -13,7 +13,6 @@ wall = Image.new('RGB', (W, H), (236, 233, 227))
 g = Image.linear_gradient('L').resize((W, H)).point(lambda v: int(v * .18))
 wall = Image.composite(Image.new('RGB', (W, H), (200, 196, 189)), wall, g)
 d = ImageDraw.Draw(wall)
-d.rectangle([0, H - 120, W, H], fill=(150, 128, 104)); d.rectangle([0, H - 126, W, H - 120], fill=(245, 243, 238))
 # Spot-Licht
 spot = Image.new('L', (W, H), 0); ImageDraw.Draw(spot).ellipse([200, -300, W - 200, 1000], fill=70)
 wall = Image.composite(Image.new('RGB', (W, H), (255, 252, 244)), wall, spot.filter(ImageFilter.GaussianBlur(160)))
