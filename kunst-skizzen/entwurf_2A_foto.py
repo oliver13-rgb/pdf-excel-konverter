@@ -17,12 +17,13 @@ im = im.crop((int(X0 * S), int(Y0 * S), int((X0 + CW) * S), int((Y0 + CW / .75) 
 im = im.resize((W, H), Image.LANCZOS)
 im = ImageOps.mirror(im)  # Selfie entspiegeln (Schrift lesbar)
 # Rauschen im Dunkeln mindern
-den = im.filter(ImageFilter.MedianFilter(5)).filter(ImageFilter.GaussianBlur(1.2))
+SANFT = 'sanft' in (sys.argv[5].split(',') if len(sys.argv) > 5 else [])
+den = im.filter(ImageFilter.MedianFilter(3 if SANFT else 5)).filter(ImageFilter.GaussianBlur(.6 if SANFT else 1.2))
 a = np.asarray(im).astype(np.float32) / 255; b = np.asarray(den).astype(np.float32) / 255
 lum = a.mean(-1, keepdims=True); wgt = np.clip(1 - lum * 6, 0, 1)
 a = a * (1 - wgt) + b * wgt
 # Belichtung + kühles Display-Licht
-a = np.clip(a * 2.1, 0, 1) ** .9
+a = np.clip(a * (1.55 if SANFT else 2.1), 0, 1) ** (.95 if SANFT else .9)
 L = a.mean(-1, keepdims=True)
 a = a * np.array([.86, .97, 1.12]) * (0.85 + .15 * L) + (1 - L) * np.array([0, .004, .018])
 a = np.clip((a - .02) * 1.08, 0, 1)
