@@ -20,12 +20,12 @@ im = ImageOps.mirror(im)  # Selfie entspiegeln (Schrift lesbar)
 SANFT = 'sanft' in (sys.argv[5].split(',') if len(sys.argv) > 5 else [])
 den = im.filter(ImageFilter.MedianFilter(3 if SANFT else 5)).filter(ImageFilter.GaussianBlur(.6 if SANFT else 1.2))
 a = np.asarray(im).astype(np.float32) / 255; b = np.asarray(den).astype(np.float32) / 255
-lum = a.mean(-1, keepdims=True); wgt = np.clip(1 - lum * 6, 0, 1)
+lum = a.mean(-1, keepdims=True); wgt = np.clip(1 - lum * (40 if SANFT else 6), 0, 1)  # sanft: nur fast schwarzer Hintergrund
 a = a * (1 - wgt) + b * wgt
 # Belichtung + kühles Display-Licht
 a = np.clip(a * (1.55 if SANFT else 2.1), 0, 1) ** (.95 if SANFT else .9)
 L = a.mean(-1, keepdims=True)
-a = a * np.array([.86, .97, 1.12]) * (0.85 + .15 * L) + (1 - L) * np.array([0, .004, .018])
+a = a * (np.array([.95, .98, 1.04]) if SANFT else np.array([.86, .97, 1.12])) * (0.85 + .15 * L) + (1 - L) * np.array([0, .004, .018])
 a = np.clip((a - .02) * 1.08, 0, 1)
 yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
 vig = np.clip(1.2 - .9 * np.sqrt(((xx - 800) / W) ** 2 + ((yy - 760) / H) ** 2) * 1.4, .45, 1)
