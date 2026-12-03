@@ -5,7 +5,9 @@ from PIL import Image, ImageOps, ImageDraw, ImageFilter, ImageChops
 random.seed(7); np.random.seed(7)
 SRC, SHOTS, OUT = sys.argv[1], sys.argv[2], sys.argv[3]
 USE = set(int(x) for x in sys.argv[4].split(',') if x) if len(sys.argv) > 4 else {1, 2, 3, 4}  # 1/2 Augen, 3 Mund, 4 Ohr
-RIFTS = len(sys.argv) > 5 and sys.argv[5] == 'risse'
+OPTS = sys.argv[5].split(',') if len(sys.argv) > 5 else []
+RIFTS = 'risse' in OPTS
+FAEDEN = 'faeden' in OPTS
 W, H = 1500, 2000
 S = 1440 / 923
 im = ImageOps.exif_transpose(Image.open(SRC)).convert('RGB')
@@ -78,8 +80,8 @@ def rift(pts, w=4):
     out.append(pts[-1])
     d.line([(x + 2, y + 3) for x, y in out], fill=(0, 0, 0), width=w + 2, joint='curve')
     d.line(out, fill=(172, 169, 162), width=w, joint='curve')
-if RIFTS: rift([(1500, 470), (1440, 500), (1360, 580), (ox + 25, oy - 85)])
-if RIFTS: rift([(0, 560), (160, 540), (330, 600), (ex2 - 100, ey2)])
+if RIFTS and 4 in USE: rift([(1500, 470), (1440, 500), (1360, 580), (ox + 25, oy - 85)])
+if RIFTS and (USE & {1, 2}): rift([(0, 560), (160, 540), (330, 600), (ex2 - 100, ey2)])
 
 RED = (205, 26, 34); RED_D = (110, 8, 14)
 def stitches(Pp, step=28, L=9):
@@ -96,6 +98,34 @@ def stitches(Pp, step=28, L=9):
             for px, py in (a_, b_): d.ellipse([px - 2, py - 2, px + 2, py + 2], fill=RED_D)
         acc += seg - t if t else seg
 for Pp in edges: stitches(Pp)
+
+# Handgezogene Fäden vom Handy (dünn, doppelt, leicht zittrig)
+def hand_thread(pts, seed):
+    rnd = random.Random(seed)
+    path = []
+    for (p0, p1, p2, p3) in pts:
+        for i in range(81):
+            t = i / 80
+            x = (1-t)**3*p0[0]+3*(1-t)**2*t*p1[0]+3*(1-t)*t*t*p2[0]+t**3*p3[0]
+            y = (1-t)**3*p0[1]+3*(1-t)**2*t*p1[1]+3*(1-t)*t*t*p2[1]+t**3*p3[1]
+            path.append((x, y))
+    ph = rnd.uniform(0, 6)
+    for k, off in enumerate((0, 3.5)):
+        line = [(x + off + 1.6 * math.sin(i / 9 + ph + k), y + off * .6 + 1.6 * math.cos(i / 11 + ph)) for i, (x, y) in enumerate(path)]
+        d.line(line, fill=(128, 14, 22), width=2, joint='curve')
+if FAEDEN:
+    ph0 = (205, 1268)  # Oberkante Handy
+    if 2 in USE:  # linkes Auge (Symbole) -> Schleife nach links runter zum Handy
+        hand_thread([((ex2 - 95, ey2 + 40), (ex2 - 260, ey2 + 120), (300, 900), (240, 1060)),
+                     ((240, 1060), (190, 1170), (160, 1230), ph0)], 1)
+    if 1 in USE:  # rechtes Auge (Filter) -> runter, dann quer zum Handy
+        hand_thread([((ex1 + 95, ey1 + 40), (ex1 + 140, ey1 + 200), (ex1 + 120, ey1 + 330), (ex1 - 200, ey1 + 430)),
+                     ((ex1 - 200, ey1 + 430), (700, 1260), (420, 1400), (300, 1430))], 2)
+    if 3 in USE:  # Mund -> Handy
+        hand_thread([((mx - 110, my + 20), (mx - 300, my + 90), (420, 1120), (250, 1290))], 3)
+    if 4 in USE:  # Ohr -> lange Kurve zum Handy
+        hand_thread([((ox - 10, oy + 112), (ox - 40, oy + 330), (ox - 200, oy + 520), (900, 1280)),
+                     ((900, 1280), (700, 1450), (500, 1590), (345, 1625))], 4)
 
 arr = np.asarray(canvas).astype(np.float32) + np.random.randn(H, W, 1) * 4
 art = Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8))
