@@ -41,7 +41,9 @@ const h2 = (t) => (HEADS.push([2, t]), new Paragraph({ heading: HeadingLevel.HEA
 const li = (t) => new Paragraph({ children: runs(t), numbering: { reference: 'bullets', level: 0 }, alignment: AlignmentType.JUSTIFIED });
 const br = () => new Paragraph({ children: [new PageBreak()] });
 
+const NUR_TEXT = process.env.NUR_TEXT === '1';
 function img(file, widthCm, caption) {
+  if (NUR_TEXT) return [];
   const f = path.join(IMG, file);
   if (!fs.existsSync(f)) return [p(`[Bild fehlt: ${file}]`)];
   const { w, h } = JSON.parse(fs.readFileSync(f + '.json'));
@@ -60,6 +62,7 @@ function img(file, widthCm, caption) {
 
 // zwei Bilder nebeneinander (randlose Tabelle)
 function imgPair(a, b, wCm, capA, capB) {
+  if (NUR_TEXT) return [];
   const none = { style: BorderStyle.NONE, size: 0, color: 'FFFFFF' };
   const borders = { top: none, bottom: none, left: none, right: none };
   const half = Math.floor(TEXTW / 2);
