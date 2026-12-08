@@ -229,13 +229,14 @@ const body = [
 ];
 
 const doc = new Document({
+  background: { color: 'FFFFFF' }, // feste weisse Seitenfarbe, damit der Dunkelmodus sie nicht umfaerbt
   styles: {
-    default: { document: { run: { font: FONT, size: 24 }, paragraph: { spacing: { line: LINE, after: 120 } } } },
+    default: { document: { run: { font: FONT, size: 24, color: '000000' }, paragraph: { spacing: { line: LINE, after: 120 } } } },
     paragraphStyles: [
       { id: 'Heading1', name: 'Heading 1', basedOn: 'Normal', next: 'Normal', quickFormat: true,
-        run: { font: FONT, size: 28, bold: true }, paragraph: { spacing: { before: 360, after: 120, line: LINE }, keepNext: true, outlineLevel: 0 } },
+        run: { font: FONT, size: 28, bold: true, color: '000000' }, paragraph: { spacing: { before: 360, after: 120, line: LINE }, keepNext: true, outlineLevel: 0 } },
       { id: 'Heading2', name: 'Heading 2', basedOn: 'Normal', next: 'Normal', quickFormat: true,
-        run: { font: FONT, size: 24, bold: true }, paragraph: { spacing: { before: 240, after: 80, line: LINE }, keepNext: true, outlineLevel: 1 } },
+        run: { font: FONT, size: 24, bold: true, color: '000000' }, paragraph: { spacing: { before: 240, after: 80, line: LINE }, keepNext: true, outlineLevel: 1 } },
     ],
   },
   numbering: { config: [{ reference: 'bullets', levels: [{ level: 0, format: LevelFormat.BULLET, text: '–', alignment: AlignmentType.LEFT,
