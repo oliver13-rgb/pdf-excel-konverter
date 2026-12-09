@@ -66,7 +66,7 @@ const body = [
 
   h1('4. Planung'),
   p('Ich fotografiere bei mir zu Hause in meinem Zimmer, abends mit ausgeschaltetem Licht. Ich setze die Kapuze auf, halte das Handy in der Hand und lasse mich nur vom Bildschirm anleuchten.'),
-  p('Danach suche ich die besten Fotos aus und bearbeite sie am Computer. Ich setze die Screenshots in die Augen, das Ohr und den Mund ein und drucke die Bilder aus. Zum Schluss nähe ich die Teile mit rotem Faden ein bzw. ziehe die Fäden nach.'),
+  p('Danach suche ich die besten Fotos aus und bearbeite sie am Computer. Ich setze die Screenshots in die Augen, das Ohr und den Mund ein und drucke die Bilder aus. Zum Schluss ziehe ich die roten Fäden von Hand nach, an den Nähten und vom Gesicht bis zum Handy.'),
 
   h1('5. und 6. Erste Ergebnisse und Ideenaustausch'),
   p('Mein erstes Ergebnis war **ein einzelnes Bild**, auf dem Augen, Ohr und Mund schon alle ersetzt sind. Dieses Bild habe ich in DIN A3 ausgedruckt.'),
@@ -81,7 +81,7 @@ const body = [
   p('Außerdem habe ich im Laufe der Arbeit ein paar Sachen geändert:'),
   li('**Loch auf der Wange:** Ein Loch auf der Wange habe ich weggemacht, weil es keinen Sinn hatte.'),
   li('**Rechtes Auge:** Statt einem Naturbild ist dort jetzt ein Beauty-Filter, weil das besser zum Thema passt.'),
-  li('**Fäden zum Handy:** Die Fäden, die vom Gesicht zum Handy gingen, habe ich entfernt, weil das Bild sonst zu voll war.'),
+  li('**Fäden zum Handy:** Zuerst hatte ich dicke, digitale Fäden zum Handy. Die wirkten zu technisch und haben das Bild überladen. Deshalb habe ich sie entfernt und stattdessen dünne rote Fäden von Hand gezogen, die von Augen, Ohr und Mund zum Handy führen. So sieht man, dass das Handy mit meinen Sinnen verbunden ist und mich wie eine Marionette steuert.'),
 
   h1('Präsentation'),
   p('Die vier Bilder hängen **nebeneinander in einer Reihe**: klein, klein, klein, groß. Alle sind auf **schwarzen Karton** aufgeklebt, weil das zum dunklen Zimmer auf den Fotos passt.'),
@@ -92,18 +92,18 @@ const body = [
   kv('Stimmung', 'Die Stimmung soll dunkel, einsam und ein bisschen unheimlich sein. Eine perfekte Inszenierung war mir nicht wichtig. Im Gegenteil, die Brüche sollen sichtbar sein: die gerissenen Ränder, die Risse im Gesicht und die roten Nähte. Sie zeigen, dass etwas nicht stimmt und dass die Teile nicht zu mir gehören.'),
   kv('Mimik und Gestik', 'Mein Gesicht ist ruhig und ohne Ausdruck. Ich schaue nur auf das Handy und nicht zum Betrachter. Ich wirke abwesend.'),
   kv('Kleidung', 'Ein dunkler Hoodie mit Kapuze. Die Kapuze schirmt mich von der Umgebung ab.'),
-  kv('Requisiten', 'Das Handy ist das wichtigste Requisit, weil es gleichzeitig die einzige Lichtquelle ist.'),
+  kv('Requisiten', 'Das Handy ist das wichtigste Requisit, weil es gleichzeitig die einzige Lichtquelle ist. Die roten Fäden verbinden es mit meinen Sinnen.'),
   kv('Ort', 'Ein dunkles Zimmer, von dem man fast nichts sieht. So gibt es keine Ablenkung.'),
   kv('Aussage', 'Je mehr Zeit man am Handy verbringt, desto weniger bleibt vom echten Menschen übrig. Die Nähte halten mich zwar noch zusammen, aber ich bin schon kaputt und geflickt.'),
   kv('Bezüge', 'Social Media, Annegret Soltau (zerrissene und genähte Fotos) und die drei Affen (nichts sehen, nichts hören, nichts sagen). Bei mir sind Augen, Ohr und Mund aber nicht zugehalten, sondern durch das Handy ersetzt.'),
 
   h1('Gestaltungskriterien'),
-  kv('Bildkomposition', 'Mein Gesicht ist in der Mitte, die Kapuze rahmt es ein. Das Handy ist unten im Bild. Augen, Ohr und Mund bilden zusammen ein Dreieck, dem man mit dem Blick folgt.'),
-  kv('Bildraum', 'Es gibt eigentlich nur einen Vordergrund, also mich und das Handy. Der Hintergrund ist komplett schwarz.'),
+  kv('Bildkomposition', 'Mein Gesicht ist leicht rechts von der Mitte, die Kapuze rahmt es ein. Das Handy ist unten links. Dadurch entsteht eine Diagonale vom Handy zum Gesicht, die durch die roten Fäden verstärkt wird. Die Risse bilden eine Horizontale in Augenhöhe. Augen und Mund bilden ein Dreieck, das den Blick im Gesicht hält.'),
+  kv('Bildraum', 'Im Vordergrund ist die Hand mit dem Handy, im Mittelgrund bin ich mit der Kapuze. Der Hintergrund ist komplett schwarz, man erkennt keinen Raum.'),
   kv('Bildausschnitt', 'Kopf, Schultern und Handy sind zu sehen. Der Rest vom Körper ist abgeschnitten, damit das Gesicht im Mittelpunkt steht.'),
   kv('Kameraperspektive', 'Ungefähr auf Augenhöhe, dadurch ist man sehr nah an der Person dran.'),
   kv('Einstellungsgröße', 'Halbnah bis nah.'),
-  kv('Belichtung', 'Starker Hell-Dunkel-Kontrast. Nur mein Gesicht wird vom Handy angeleuchtet, alles andere ist dunkel und im Schatten.'),
+  kv('Belichtung', 'Low-Key mit starkem Hell-Dunkel-Kontrast. Das Licht kommt von unten links vom Handy. Nur mein Gesicht wird vom Handy angeleuchtet, alles andere ist dunkel und im Schatten.'),
   kv('Farbigkeit', 'Das Foto ist kühl und eher bläulich, wie Bildschirmlicht. Die Screenshots sind dagegen bunt und grell. Der rote Faden ist die einzige warme Farbe und fällt deshalb sofort auf.'),
   kv('Schärfe', 'Das Gesicht ist scharf, der Hintergrund verschwindet im Dunkeln.'),
 
