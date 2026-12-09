@@ -67,7 +67,7 @@ if (fs.existsSync(SKIZZE)) {
   const wpx = 16 * 37.8;
   anhang.push(
     new Paragraph({ alignment: AlignmentType.CENTER, keepNext: true, spacing: { before: 240, after: 60, line: 240, lineRule: LineRuleType.AUTO },
-      children: [new ImageRun({ type: 'png', data: fs.readFileSync(SKIZZE), transformation: { width: wpx, height: wpx * h / w } })] }),
+      children: [new ImageRun({ type: SKIZZE.endsWith('.jpg') ? 'jpg' : 'png', data: fs.readFileSync(SKIZZE), transformation: { width: wpx, height: wpx * h / w } })] }),
     new Paragraph({ alignment: AlignmentType.CENTER, spacing: { line: 240, after: 0 },
       children: [new TextRun({ text: 'Abb. 1: Kompositionsskizze zu Stufe 4 der Serie „Ersetzt“', italics: true, size: 20 })] }),
   );
