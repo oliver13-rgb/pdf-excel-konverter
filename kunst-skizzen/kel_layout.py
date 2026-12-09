@@ -80,16 +80,16 @@ body {{ margin: 0; background: #fff; color: #000; }}
 
 .cover {{ background: #0b0c10; color: #e8e8e8; font-family: "Liberation Sans", Arial, sans-serif; }}
 .cover::before {{ content: ""; position: absolute; left: -60mm; bottom: -70mm; width: 230mm; height: 230mm;
-  background: radial-gradient(circle, rgba(150,175,230,.28) 0%, rgba(150,175,230,.08) 40%, rgba(0,0,0,0) 70%); }}
+  background: radial-gradient(circle, rgba(150,175,230,.16) 0%, rgba(150,175,230,.05) 40%, rgba(0,0,0,0) 70%); }}
 .cover .top {{ position: absolute; top: 22mm; left: 24mm; right: 24mm; display: flex; justify-content: space-between;
   font-size: 9pt; letter-spacing: .25em; color: #8d8f96; text-transform: uppercase; }}
 .cover .reihe {{ position: absolute; top: 58mm; left: 0; right: 0; display: flex; justify-content: center; align-items: flex-end; gap: 9mm; }}
 .cover .k {{ display: flex; flex-direction: column; align-items: center; }}
 .cover .k span {{ margin-top: 3mm; font-size: 8pt; color: #6f727a; letter-spacing: .2em; }}
-.cover h1 {{ position: absolute; top: 150mm; left: 24mm; margin: 0; font: bold 64pt "Liberation Sans", Arial, sans-serif; letter-spacing: .32em; color: #f2f2f2; }}
+.cover h1 {{ position: absolute; top: 105mm; left: 24mm; margin: 0; font: bold 64pt "Liberation Sans", Arial, sans-serif; letter-spacing: .32em; color: #f2f2f2; }}
 .cover h1 .r {{ color: #c4262e; }}
-.cover .line {{ position: absolute; top: 180mm; left: 24mm; width: 60mm; border-top: 1.5px dashed #c4262e; }}
-.cover .sub {{ position: absolute; top: 186mm; left: 24mm; font-size: 12.5pt; color: #b9bbc1; line-height: 1.5; }}
+.cover .line {{ position: absolute; top: 135mm; left: 24mm; width: 60mm; border-top: 1.5px dashed #c4262e; }}
+.cover .sub {{ position: absolute; top: 141mm; left: 24mm; font-size: 12.5pt; color: #b9bbc1; line-height: 1.5; }}
 .cover .phone {{ position: absolute; left: 24mm; bottom: 26mm; width: 13mm; height: 24mm; border: 1.6px solid #9fb3e0; border-radius: 2.5mm;
   box-shadow: 0 0 14mm 4mm rgba(150,175,230,.25); }}
 .cover .meta {{ position: absolute; right: 24mm; bottom: 24mm; text-align: right; font-size: 10.5pt; line-height: 1.75; color: #c9cbd0; }}
@@ -115,16 +115,13 @@ body {{ margin: 0; background: #fff; color: #000; }}
 
 <section class="page cover">
   <div class="top"><span>Kunst · S1 · Abi 2028</span><span>Sophie-Barat-Schule</span></div>
-  <div class="reihe">{reihe}</div>
   <h1>ERSETZT</h1>
   <div class="line"></div>
   <div class="sub">Eine Fotoserie in vier Stufen<br>Klausurersatzleistung · Inszenierte Porträtfotografie</div>
-  <div class="phone"></div>
   <div class="meta"><b>{NAME}</b><br>Lehrkraft: Frau Schott<br>Abgabe: 11.12.2026</div>
 </section>
 
 <section class="page text">
-  {kopfzeile}
   <h2>1. Ideenfindung</h2>{ps(T1)}
   <h2>2. Kompositionsskizze</h2>{ps(T2)}
   <div class="nr">1</div>
@@ -144,7 +141,6 @@ body {{ margin: 0; background: #fff; color: #000; }}
 
 <section class="page anhang">
   <div class="serie">{grid}</div>
-  <div class="cap">Abb. 2: Die Serie „Ersetzt“ (Stufe 1 bis 4)</div>
   <div class="nr">4</div>
 </section>
 </body></html>'''
