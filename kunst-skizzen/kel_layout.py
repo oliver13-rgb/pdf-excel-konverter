@@ -7,7 +7,7 @@ from pathlib import Path
 
 IMG = Path(sys.argv[1]).resolve()
 OUT = Path(sys.argv[2]).resolve()
-NAME = 'Oliver Kasprowitsch'
+NAME = 'Oliver Kasprowicz'
 
 # ---------- Deckblatt: vier Kapuzen-Silhouetten, Sinne werden nach und nach "ersetzt" ----------
 def stiche(x, y, w, h):
@@ -55,7 +55,7 @@ T1 = [
 ]
 T2 = ['Die beschriftete Kompositionsskizze zum ersten Foto der Serie befindet sich im Anhang (Abb. 1).']
 T3 = [
-    '**Bildaufbau:** Für alle vier Fotos habe ich denselben Aufbau gewählt, damit man sie gut miteinander vergleichen kann. Mein Gesicht liegt nahe dem oberen rechten Drittelpunkt und wird von der Kapuze gerahmt, während das Handy unten links im Vordergrund angeschnitten ist. So entsteht eine Diagonale vom Handy zum Gesicht, die durch den gesenkten Blick noch verstärkt wird. Die Einstellungsgröße Nah und die Perspektive auf Augenhöhe bringen den Betrachter sehr nah an die Person heran.',
+    '**Bildaufbau:** Für alle vier Fotos habe ich denselben Aufbau gewählt, damit man sie gut miteinander vergleichen kann. Wie die Kompositionsskizze zeigt, liegt mein Gesicht nahe dem oberen rechten Drittelpunkt und wird von der Kapuze gerahmt, während das Handy unten links im Vordergrund angeschnitten ist. So entsteht eine Diagonale vom Handy zum Gesicht, die durch den gesenkten Blick noch verstärkt wird. Die Einstellungsgröße Nah und die Perspektive auf Augenhöhe bringen den Betrachter sehr nah an die Person heran.',
     '**Gestaltungskriterien:** Die einzige Lichtquelle ist das Handydisplay. Dadurch entsteht eine Low-Key-Aufnahme mit starkem Hell-Dunkel-Kontrast. Der Hintergrund bleibt schwarz und ohne erkennbaren Raum, wodurch die Person isoliert wirkt. Die Farbigkeit ist kühl und gedeckt, damit die bunten Bildschirmausschnitte als Fremdkörper auffallen.',
     '**Mittel der Inszenierung:** Ich sitze im dunklen Zimmer und trage eine Kapuze, die mich von der Umgebung abschirmt. Die eingesetzten Teile haben bewusst gerissene Ränder und werden mit roten Stichen festgehalten. Diese sichtbaren Nähte sind ein gewollter Bruch in der Inszenierung. Der rote Faden ist außerdem die einzige warme Farbe im Bild und führt von den Sinnen bis zum Handy, als würde es mich wie eine Marionette steuern. Im linken Auge sind Likes und Benachrichtigungen zu sehen, also wie andere mich sehen, im rechten ein Beauty-Filter, also wie ich mich selbst sehe. Am Ohr erscheint eine Lautstärkewarnung und am Mund eine Sprachaufnahme.',
     '**Präsentationsform:** Ursprünglich hatte ich nur ein einzelnes Bild geplant, auf dem bereits alles ersetzt ist. Dabei sah man jedoch nur das Ergebnis und nicht, wie es dazu kommt. Deshalb habe ich mich für eine vierteilige Serie entschieden. Im ersten Foto bin ich noch unverändert, danach werden nacheinander Augen, Ohr und Mund ersetzt, und die Risse durch das Gesicht werden größer. Die ersten drei Fotos sind im Format 10 × 15 cm, das letzte in DIN A3. In der Ausstellung hängen sie nebeneinander auf schwarzem Karton, sodass der Größensprung das letzte Bild als Höhepunkt betont. Mit meiner Serie möchte ich zeigen, dass das Handy unsere Sinne schleichend übernimmt und am Ende kaum noch etwas vom Menschen übrig bleibt. Deshalb trägt sie den Titel „Ersetzt“.',
@@ -82,18 +82,18 @@ body {{ margin: 0; background: #fff; color: #000; }}
 .cover::before {{ content: ""; position: absolute; left: -60mm; bottom: -70mm; width: 230mm; height: 230mm;
   background: radial-gradient(circle, rgba(150,175,230,.16) 0%, rgba(150,175,230,.05) 40%, rgba(0,0,0,0) 70%); }}
 .cover .top {{ position: absolute; top: 22mm; left: 24mm; right: 24mm; display: flex; justify-content: space-between;
-  font-size: 9pt; letter-spacing: .25em; color: #8d8f96; text-transform: uppercase; }}
+  font: 300 10pt "Inter", sans-serif; letter-spacing: .04em; color: #a3a6ad; padding-bottom: 4mm; border-bottom: 0.6px solid #3a3d45; }}
 .cover .reihe {{ position: absolute; top: 58mm; left: 0; right: 0; display: flex; justify-content: center; align-items: flex-end; gap: 9mm; }}
 .cover .k {{ display: flex; flex-direction: column; align-items: center; }}
 .cover .k span {{ margin-top: 3mm; font-size: 8pt; color: #6f727a; letter-spacing: .2em; }}
-.cover h1 {{ position: absolute; top: 105mm; left: 24mm; margin: 0; font: bold 64pt "Liberation Sans", Arial, sans-serif; letter-spacing: .32em; color: #f2f2f2; }}
+.cover h1 {{ position: absolute; top: 108mm; left: 22mm; margin: 0; font: 600 72pt "Inter Display", "Inter", sans-serif; letter-spacing: -.01em; color: #f4f4f4; }}
 .cover h1 .r {{ color: #c4262e; }}
 .cover .line {{ position: absolute; top: 135mm; left: 24mm; width: 60mm; border-top: 1.5px dashed #c4262e; }}
-.cover .sub {{ position: absolute; top: 141mm; left: 24mm; font-size: 12.5pt; color: #b9bbc1; line-height: 1.5; }}
+.cover .sub {{ position: absolute; top: 140mm; left: 24mm; font: 300 13pt "Inter", sans-serif; color: #b9bbc1; letter-spacing: .01em; }}
 .cover .phone {{ position: absolute; left: 24mm; bottom: 26mm; width: 13mm; height: 24mm; border: 1.6px solid #9fb3e0; border-radius: 2.5mm;
   box-shadow: 0 0 14mm 4mm rgba(150,175,230,.25); }}
-.cover .meta {{ position: absolute; right: 24mm; bottom: 24mm; text-align: right; font-size: 10.5pt; line-height: 1.75; color: #c9cbd0; }}
-.cover .meta b {{ color: #fff; font-size: 12pt; }}
+.cover .meta {{ position: absolute; left: 24mm; right: 24mm; bottom: 22mm; padding-top: 5mm; border-top: 0.6px solid #3a3d45; font: 300 10.5pt/1.7 "Inter", sans-serif; color: #a3a6ad; }}
+.cover .meta .n {{ font: 500 14pt "Inter", sans-serif; color: #f4f4f4; margin-bottom: 1.5mm; letter-spacing: .01em; }}
 
 .text {{ padding: 20mm 25mm 25mm; font: 12pt/1.5 "Liberation Serif", "Times New Roman", serif; text-align: justify; hyphens: auto; }}
 .kz {{ width: 100%; border-collapse: collapse; font: 10.5pt/1.3 "Liberation Serif", serif; margin-bottom: 9mm; }}
@@ -106,7 +106,7 @@ body {{ margin: 0; background: #fff; color: #000; }}
 .anhang {{ padding: 18mm 20mm; font-family: "Liberation Serif", serif; }}
 .anhang h2 {{ font-size: 13pt; margin: 0 0 5mm; }}
 .anhang .cap {{ font-style: italic; font-size: 10.5pt; text-align: center; margin-top: 3mm; }}
-.sk img {{ display: block; margin: 0 auto; max-width: 100%; max-height: 235mm; }}
+.sk img {{ display: block; margin: 4mm auto 0; max-width: 100%; max-height: 225mm; }}
 .serie {{ display: grid; grid-template-columns: 1fr 1fr; gap: 6mm 8mm; width: 150mm; margin: 4mm auto 0; }}
 .serie figure {{ margin: 0; }}
 .serie img {{ width: 100%; aspect-ratio: 3/4; object-fit: cover; display: block; }}
@@ -114,28 +114,25 @@ body {{ margin: 0; background: #fff; color: #000; }}
 </style></head><body>
 
 <section class="page cover">
-  <div class="top"><span>Kunst · S1 · Abi 2028</span><span>Sophie-Barat-Schule</span></div>
-  <h1>ERSETZT</h1>
-  <div class="line"></div>
-  <div class="sub">Eine Fotoserie in vier Stufen<br>Klausurersatzleistung · Inszenierte Porträtfotografie</div>
-  <div class="meta"><b>{NAME}</b><br>Lehrkraft: Frau Schott<br>Abgabe: 11.12.2026</div>
+  <div class="top"><span>Sophie-Barat-Schule</span><span>Kunst · S1 · Abitur 2028</span></div>
+  <h1>Ersetzt</h1>
+  <div class="sub">Klausurersatzleistung · Inszenierte Porträtfotografie</div>
+  <div class="meta"><div class="n">{NAME}</div>Lehrkraft: Frau Schott<br>Abgabe: 11.12.2026</div>
 </section>
 
 <section class="page text">
   <h2>1. Ideenfindung</h2>{ps(T1)}
-  <h2>2. Kompositionsskizze</h2>{ps(T2)}
   <div class="nr">1</div>
+</section>
+
+<section class="page text sk">
+  <h2>2. Kompositionsskizze zu Foto 1</h2>
+  <img src="{img('skizze.jpg')}">
+  <div class="nr">2</div>
 </section>
 
 <section class="page text">
   <h2>3. Begründung der gestalterischen Entscheidungen</h2>{ps(T3)}
-  <div class="nr">2</div>
-</section>
-
-<section class="page anhang sk">
-  <h2>Anhang</h2>
-  <img src="{img('skizze.jpg')}">
-  <div class="cap">Abb. 1: Kompositionsskizze zu Stufe 1</div>
   <div class="nr">3</div>
 </section>
 
