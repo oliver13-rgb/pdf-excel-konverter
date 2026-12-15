@@ -73,6 +73,10 @@ kopfzeile = f'<table class="kz"><tr><td>Kunst<br>{NAME}</td><td class="m">Klausu
 
 doc = f'''<!doctype html><html lang="de"><head><meta charset="utf-8"><style>
 @page {{ size: A4; margin: 0; }}
+/* TrueType-Schriften (aus Inter konvertiert), damit der Text in PDF-Programmen bearbeitbar bleibt */
+@font-face {{ font-family: "Inter"; font-weight: 300; src: url("Inter-Light.ttf"); }}
+@font-face {{ font-family: "Inter"; font-weight: 500; src: url("Inter-Medium.ttf"); }}
+@font-face {{ font-family: "Inter Display"; font-weight: 600; src: url("InterDisplay-SemiBold.ttf"); }}
 * {{ box-sizing: border-box; }}
 body {{ margin: 0; background: #fff; color: #000; }}
 .page {{ width: 210mm; height: 297mm; page-break-after: always; position: relative; overflow: hidden; }}
